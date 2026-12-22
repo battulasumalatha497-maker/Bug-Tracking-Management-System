@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bug Details</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #0002;
+        }
+
+        h2 {
+            text-align: center;
+            color: #1e293b;
+        }
+
+        label {
+            display: block;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        select, button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        select {
+            border: 1px solid #cbd5e1;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .details {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #2563eb;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Bug Details</h2>
+
+        <form method="POST">
+            <label>Select Bug</label>
+
+            <select name="bug_id" required>
+                <option value="">Select Bug</option>
+                {% for bug in bugs %}
+                <option value="{{ bug.id }}"
+                    {% if selected_bug and selected_bug.id == bug.id %}selected{% endif %}>
+                    {{ bug.title }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">View Details</button>
+        </form>
+
+        {% if selected_bug %}
+        <div class="details">
+            <h3>{{ selected_bug.title }}</h3>
+
+            <p><b>Bug ID:</b> {{ selected_bug.id }}</p>
+            <p><b>Description:</b> {{ selected_bug.description }}</p>
+            <p><b>Priority:</b> {{ selected_bug.priority }}</p>
+            <p><b>Status:</b> {{ selected_bug.status }}</p>
+            <p><b>Reported By:</b> {{ selected_bug.reporter_name }}</p>
+            <p><b>Assigned To:</b> {{ selected_bug.developer_name or "Not Assigned" }}</p>
+            <p><b>Created At:</b> {{ selected_bug.created_at }}</p>
+        </div>
+        {% endif %}
+
+        <a class="back" href="/dashboard">Back to Dashboard</a>
+    </div>
+</body>
+</html>

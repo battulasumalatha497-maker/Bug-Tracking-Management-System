@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assign Bugs</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .assign-container {
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        select, button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border-radius: 6px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Bug Tracking Management System</h1>
+    </div>
+
+    <div class="assign-container">
+        <h2>Assign Bug to Developer</h2>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <label>Select Bug</label>
+            <select name="bug_id" required>
+                <option value="">Select Bug</option>
+                {% for bug in bugs %}
+                    <option value="{{ bug.id }}">
+                        {{ bug.title }} ({{ bug.status }})
+                    </option>
+                {% endfor %}
+            </select>
+
+            <label>Select Developer</label>
+            <select name="developer_id" required>
+                <option value="">Select Developer</option>
+                {% for developer in developers %}
+                    <option value="{{ developer.id }}">
+                        {{ developer.name }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">Assign Bug</button>
+
+        </form>
+
+        <p>
+            <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+        </p>
+    </div>
+
+</body>
+</html>

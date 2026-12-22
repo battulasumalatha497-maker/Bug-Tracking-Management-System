@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bug Tracking Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="header">
+        <h1>Bug Tracking Management System</h1>
+    </div>
+
+    <div class="welcome">
+        <h2>Welcome, {{ name }}!</h2>
+        <p>Your Role: {{ role }}</p>
+    </div>
+
+    <h2>Dashboard</h2>
+
+    <div class="card-list">
+
+        <a href="{{ url_for('report_bug') }}" class="card-link">
+            <div class="bug-card">
+                <h3>Report a Bug</h3>
+                <p>Report new software bugs.</p>
+            </div>
+        </a>
+
+        <a href="{{ url_for('all_bugs') }}" class="card-link">
+            <div class="bug-card">
+                <h3>All Bugs</h3>
+                <p>View and manage reported bugs.</p>
+            </div>
+        </a>
+
+        <a href="{{ url_for('assign_bugs') }}" class="card-link">
+            <div class="bug-card">
+                <h3>Assign Bugs</h3>
+                <p>Assign bugs to developers.</p>
+            </div>
+        </a>
+
+        <a href="{{ url_for('update_status') }}" class="card-link">
+            <div class="bug-card">
+                <h3>Update Status</h3>
+                <p>Track bug progress.</p>
+            </div>
+        </a>
+
+        <a href="{{ url_for('bug_details') }}" class="card-link">
+            <div class="bug-card">
+                <h3>Bug Details</h3>
+                <p>View complete details of reported bugs.</p>
+            </div>
+        </a>
+
+    </div>
+
+    <a class="logout" href="{{ url_for('logout') }}">Logout</a>
+
+</body>
+</html>

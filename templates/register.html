@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bug Tracking System - Register</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="login-box">
+    <h1>Bug Tracking System</h1>
+    <h3>Create Account</h3>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+        <input type="text" name="name"
+        placeholder="Full Name" required>
+
+        <input type="email" name="email"
+        placeholder="Email Address" required>
+
+        <input type="password" name="password"
+        placeholder="Password" required>
+
+        <select name="role" required>
+            <option value="">Select Role</option>
+            <option value="tester">Tester</option>
+            <option value="developer">Developer</option>
+        </select>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p>Already have an account?
+        <a href="/login">Login Here</a>
+    </p>
+</div>
+
+</body>
+</html>

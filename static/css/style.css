@@ -1,0 +1,221 @@
+
+/* GENERAL RESET */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    min-height: 100vh;
+    padding: 30px 20px;
+}
+
+/* HEADINGS */
+h1 {
+    color: #1e3a8a;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #1e40af;
+    margin-bottom: 18px;
+}
+
+h3 {
+    color: #2563eb;
+    margin-bottom: 10px;
+}
+
+/* HEADER */
+.header {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.welcome {
+    text-align: center;
+    margin: 20px 0;
+    color: #475569;
+    font-size: 17px;
+}
+
+/* DASHBOARD CARDS */
+.card-list {
+    display: block;
+    width: 100%;
+    max-width: 700px;
+    margin: 30px auto;
+}
+
+.card-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+.bug-card {
+    display: block;
+    width: 100%;
+    margin-bottom: 22px;
+    padding: 28px;
+    background: white;
+    border-left: 6px solid #2563eb;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: 0.3s ease;
+}
+
+.bug-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.15);
+    border-left-color: #0f172a;
+}
+
+.bug-card h3 {
+    font-size: 21px;
+}
+
+.bug-card p {
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* FORMS */
+form {
+    width: 100%;
+    max-width: 500px;
+    margin: 25px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+label {
+    display: block;
+    margin: 15px 0 8px;
+    font-weight: 600;
+    color: #334155;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    background: #fff;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* BUTTONS */
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+form button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* TABLES */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 25px auto;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th {
+    background: #1e40af;
+    color: white;
+    padding: 14px;
+    text-align: left;
+}
+
+td {
+    padding: 13px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+tr:hover td {
+    background: #eff6ff;
+}
+
+/* LINKS */
+a {
+    color: #2563eb;
+}
+
+a:hover {
+    color: #1e40af;
+}
+
+/* LOGOUT */
+.logout {
+    display: block;
+    width: fit-content;
+    margin: 30px auto;
+    padding: 12px 25px;
+    background: #dc2626;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.logout:hover {
+    background: #b91c1c;
+    color: white;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+
+    .bug-card {
+        padding: 20px;
+    }
+
+    form {
+        padding: 20px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+}
