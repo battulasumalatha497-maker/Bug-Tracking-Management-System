@@ -45,6 +45,26 @@
 
     </div>
 
+    <h2>Admin Options</h2>
+
+    <div class="card-list">
+
+        <a href="{{ url_for('all_bugs') }}" class="card-link">
+            <div class="bug-card">
+                <h3>All Bugs 🐞</h3>
+                <p>View all reported bugs and their details.</p>
+            </div>
+        </a>
+
+        <a href="{{ url_for('notifications') }}" class="card-link">
+            <div class="bug-card">
+                <h3>Notifications 🔔</h3>
+                <p>View latest system notifications.</p>
+            </div>
+        </a>
+
+    </div>
+
     <h2>Registered Users</h2>
 
     <table border="1" cellpadding="10">
@@ -71,16 +91,7 @@
 
     <br><br>
 
-    <a href="{{ url_for('notifications') }}" class="card-link">
-        <div class="bug-card">
-            <h3>Notifications 🔔</h3>
-            <p>View latest system notifications.</p>
-        </div>
-    </a>
-
-    <br>
-
-    <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+    <a href="{{ url_for('admin_dashboard') }}">Back to Admin Dashboard</a>
 
     <br><br>
 
