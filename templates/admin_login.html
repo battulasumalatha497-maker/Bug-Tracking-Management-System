@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Admin Login</h1>
+        <p>Welcome to Bug Tracking Management System</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('admin_login') }}">
+
+            <label>Email</label>
+            <input type="email" name="email"
+                   placeholder="Enter admin email" required>
+
+            <label>Password</label>
+            <input type="password" name="password"
+                   placeholder="Enter password" required>
+
+            <button type="submit">Admin Login</button>
+        </form>
+
+        <hr>
+
+        <h3>Public Demo Admin Account</h3>
+        <p><strong>Email:</strong> demo-admin@bugtracker-demo.com</p>
+        <p><strong>Password:</strong> DemoAdmin@123</p>
+
+        <p>Demo account provides read-only access.</p>
+
+        <a href="{{ url_for('home') }}">Back to Home</a>
+    </div>
+
+</body>
+</html>

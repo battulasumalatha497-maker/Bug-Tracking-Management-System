@@ -15,12 +15,30 @@
 
     <div class="welcome">
         <h2>Welcome, {{ name }}!</h2>
-        <p>Your Role: {{ role }}</p>
+        <p>Your Role: {{ role|title }}</p>
     </div>
 
     <h2>Dashboard</h2>
 
     <div class="card-list">
+
+        {% if role == 'admin' %}
+
+        <a href="{{ url_for('admin_dashboard') }}" class="card-link">
+            <div class="bug-card">
+                <h3>Admin Dashboard</h3>
+                <p>Manage users, bugs and system activities.</p>
+            </div>
+        </a>
+
+        <a href="{{ url_for('all_bugs') }}" class="card-link">
+            <div class="bug-card">
+                <h3>All Bugs</h3>
+                <p>View all reported bugs.</p>
+            </div>
+        </a>
+
+        {% else %}
 
         <a href="{{ url_for('report_bug') }}" class="card-link">
             <div class="bug-card">
@@ -36,12 +54,14 @@
             </div>
         </a>
 
+        {% if role == 'tester' %}
         <a href="{{ url_for('assign_bugs') }}" class="card-link">
             <div class="bug-card">
                 <h3>Assign Bugs</h3>
                 <p>Assign bugs to developers.</p>
             </div>
         </a>
+        {% endif %}
 
         <a href="{{ url_for('update_status') }}" class="card-link">
             <div class="bug-card">
@@ -53,7 +73,30 @@
         <a href="{{ url_for('bug_details') }}" class="card-link">
             <div class="bug-card">
                 <h3>Bug Details</h3>
-                <p>View complete details of reported bugs.</p>
+                <p>View complete bug details.</p>
+            </div>
+        </a>
+
+        {% endif %}
+
+        <a href="{{ url_for('profile') }}" class="card-link">
+            <div class="bug-card">
+                <h3>My Profile 👤</h3>
+                <p>View your personal account details.</p>
+            </div>
+        </a>
+
+        <a href="{{ url_for('change_password') }}" class="card-link">
+            <div class="bug-card">
+                <h3>Change Password 🔐</h3>
+                <p>Update your account password securely.</p>
+            </div>
+        </a>
+
+        <a href="{{ url_for('notifications') }}" class="card-link">
+            <div class="bug-card">
+                <h3>Notifications 🔔</h3>
+                <p>View your latest notifications and updates.</p>
             </div>
         </a>
 

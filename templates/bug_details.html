@@ -23,7 +23,7 @@
             box-shadow: 0 3px 12px #0002;
         }
 
-        h2 {
+        h2, h3 {
             text-align: center;
             color: #1e293b;
         }
@@ -34,15 +34,16 @@
             font-weight: bold;
         }
 
-        select, button {
+        select, textarea, button {
             width: 100%;
             padding: 12px;
             margin-top: 10px;
             border-radius: 6px;
             font-size: 16px;
+            box-sizing: border-box;
         }
 
-        select {
+        select, textarea {
             border: 1px solid #cbd5e1;
         }
 
@@ -57,57 +58,193 @@
             background: #1d4ed8;
         }
 
-        .details {
+        .details, .comments {
             margin-top: 25px;
             padding: 20px;
             background: #f8fafc;
             border-radius: 8px;
         }
 
+        .comment-box {
+            background: white;
+            padding: 15px;
+            margin-top: 12px;
+            border-radius: 8px;
+            border-left: 4px solid #2563eb;
+        }
+
+        .comment-box p {
+            margin: 8px 0;
+        }
+
         .back {
             display: block;
             text-align: center;
-            margin-top: 20px;
+            margin-top: 25px;
             color: #2563eb;
+            text-decoration: none;
+        }
+
+        .message {
+            color: green;
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        .demo-message {
+            background: #fff7ed;
+            color: #9a3412;
+            padding: 12px;
+            border-radius: 6px;
+            text-align: center;
         }
     </style>
 </head>
 
 <body>
-    <div class="container">
-        <h2>Bug Details</h2>
 
-        <form method="POST">
-            <label>Select Bug</label>
+<div class="container">
 
-            <select name="bug_id" required>
-                <option value="">Select Bug</option>
-                {% for bug in bugs %}
+    <h2>Bug Details</h2>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+
+        <label>Select Bug</label>
+
+        <select name="bug_id" required>
+            <option value="">Select Bug</option>
+
+            {% for bug in bugs %}
                 <option value="{{ bug.id }}"
-                    {% if selected_bug and selected_bug.id == bug.id %}selected{% endif %}>
+                    {% if selected_bug and selected_bug.id == bug.id %}
+                        selected
+                    {% endif %}>
                     {{ bug.title }}
                 </option>
-                {% endfor %}
-            </select>
+            {% endfor %}
 
-            <button type="submit">View Details</button>
-        </form>
+        </select>
 
-        {% if selected_bug %}
+        <button type="submit">View Details</button>
+
+    </form>
+
+    {% if selected_bug %}
+
         <div class="details">
+
             <h3>{{ selected_bug.title }}</h3>
 
             <p><b>Bug ID:</b> {{ selected_bug.id }}</p>
-            <p><b>Description:</b> {{ selected_bug.description }}</p>
-            <p><b>Priority:</b> {{ selected_bug.priority }}</p>
-            <p><b>Status:</b> {{ selected_bug.status }}</p>
-            <p><b>Reported By:</b> {{ selected_bug.reporter_name }}</p>
-            <p><b>Assigned To:</b> {{ selected_bug.developer_name or "Not Assigned" }}</p>
-            <p><b>Created At:</b> {{ selected_bug.created_at }}</p>
-        </div>
-        {% endif %}
 
-        <a class="back" href="/dashboard">Back to Dashboard</a>
-    </div>
+            <p><b>Description:</b>
+                {{ selected_bug.description }}
+            </p>
+
+            <p><b>Priority:</b>
+                {{ selected_bug.priority }}
+            </p>
+
+            <p><b>Status:</b>
+                {{ selected_bug.status }}
+            </p>
+
+            <p><b>Reported By:</b>
+                {{ selected_bug.reporter_name }}
+            </p>
+
+            <p><b>Assigned To:</b>
+                {{ selected_bug.developer_name or "Not Assigned" }}
+            </p>
+
+            <p><b>Created At:</b>
+                {{ selected_bug.created_at }}
+            </p>
+
+        </div>
+
+        <div class="comments">
+
+            {% if not demo_admin %}
+
+                <h3>Add Comment</h3>
+
+                <form method="POST">
+
+                    <input type="hidden"
+                           name="action"
+                           value="add_comment">
+
+                    <input type="hidden"
+                           name="bug_id"
+                           value="{{ selected_bug.id }}">
+
+                    <label>Write Your Comment</label>
+
+                    <textarea
+                        name="comment"
+                        rows="4"
+                        placeholder="Enter your comment here..."
+                        required></textarea>
+
+                    <button type="submit">Submit Comment</button>
+
+                </form>
+
+            {% else %}
+
+                <p class="demo-message">
+                    Demo Admin has read-only access.
+                    Adding comments is disabled.
+                </p>
+
+            {% endif %}
+
+            <h3>All Comments</h3>
+
+            {% if comments %}
+
+                {% for comment in comments %}
+
+                    <div class="comment-box">
+
+                        <p><b>{{ comment.user_name }}</b></p>
+
+                        <p>{{ comment.comment }}</p>
+
+                        <small>{{ comment.created_at }}</small>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p>No comments available for this bug.</p>
+
+            {% endif %}
+
+        </div>
+
+    {% endif %}
+
+    {% if session.get('role') == 'admin' %}
+        <a class="back" href="/admin-dashboard">
+            Back to Admin Dashboard
+        </a>
+    {% else %}
+        <a class="back" href="/dashboard">
+            Back to Dashboard
+        </a>
+    {% endif %}
+
+</div>
+
 </body>
 </html>

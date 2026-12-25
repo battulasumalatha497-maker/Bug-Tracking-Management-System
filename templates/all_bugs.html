@@ -26,6 +26,37 @@
             color: #1e293b;
         }
 
+        .filter-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .filter-box input,
+        .filter-box select {
+            flex: 1;
+            min-width: 180px;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .filter-box button {
+            padding: 12px 22px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .clear, .back {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
         table {
             width: 100%;
             border-collapse: collapse;
@@ -47,44 +78,101 @@
             background: #f1f5f9;
         }
 
+        .bug-link {
+            color: #2563eb;
+            font-weight: bold;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .bug-link:hover {
+            color: #1e40af;
+        }
+
         .back {
             display: inline-block;
             margin-top: 20px;
-            color: #2563eb;
-            text-decoration: none;
+        }
+
+        .message {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
         }
     </style>
 </head>
 
 <body>
-    <div class="container">
-        <h1>All Reported Bugs</h1>
+<div class="container">
 
-        <table>
-            <tr>
-                <th>Bug ID</th>
-                <th>Title</th>
-                <th>Description</th>
-                <th>Priority</th>
-                <th>Status</th>
-            </tr>
+    <h1>All Reported Bugs</h1>
 
-            {% for bug in bugs %}
-            <tr>
-                <td>{{ bug.id }}</td>
-                <td>{{ bug.title }}</td>
-                <td>{{ bug.description }}</td>
-                <td>{{ bug.priority }}</td>
-                <td>{{ bug.status }}</td>
-            </tr>
-            {% else %}
-            <tr>
-                <td colspan="5">No bugs reported yet.</td>
-            </tr>
+    <form class="filter-box" method="GET"
+          action="{{ url_for('all_bugs') }}">
+
+        <input type="text" name="q"
+               placeholder="Search by title or description..."
+               value="{{ request.args.get('q', '') }}">
+
+        <select name="priority">
+            <option value="">All Priorities</option>
+            {% for p in ['Low', 'Medium', 'High', 'Critical'] %}
+            <option value="{{ p }}"
+                {% if request.args.get('priority') == p %}selected{% endif %}>
+                {{ p }}
+            </option>
             {% endfor %}
-        </table>
+        </select>
 
-        <a class="back" href="/dashboard">Back to Dashboard</a>
-    </div>
+        <select name="status">
+            <option value="">All Statuses</option>
+            {% for s in ['Open', 'In Progress', 'Resolved', 'Closed'] %}
+            <option value="{{ s }}"
+                {% if request.args.get('status') == s %}selected{% endif %}>
+                {{ s }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Apply Filters</button>
+        <a class="clear" href="{{ url_for('all_bugs') }}">Clear</a>
+    </form>
+
+    <table>
+        <tr>
+            <th>Bug ID</th>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Priority</th>
+            <th>Status</th>
+        </tr>
+
+        {% for bug in bugs %}
+        <tr>
+            <td>{{ bug.id }}</td>
+
+            <td>
+                <a class="bug-link"
+                   href="{{ url_for('bug_details', bug_id=bug.id) }}">
+                    {{ bug.title }}
+                </a>
+            </td>
+
+            <td>{{ bug.description }}</td>
+            <td>{{ bug.priority }}</td>
+            <td>{{ bug.status }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="5" class="message">
+                No matching bugs found.
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a class="back" href="/dashboard">Back to Dashboard</a>
+
+</div>
 </body>
 </html>

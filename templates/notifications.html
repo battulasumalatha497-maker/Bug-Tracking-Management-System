@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #1e293b;
+        }
+
+        .notification {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .unread {
+            background: #eff6ff;
+            border-left: 5px solid #2563eb;
+        }
+
+        .read {
+            background: #f8fafc;
+        }
+
+        .date {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 9px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>My Notifications</h1>
+
+    <p>Unread Notifications: {{ unread_count }}</p>
+
+    {% if notifications %}
+
+        {% for notification in notifications %}
+
+            <div class="notification
+                {% if not notification.is_read %}
+                    unread
+                {% else %}
+                    read
+                {% endif %}
+            ">
+
+                <p>{{ notification.message }}</p>
+
+                <p class="date">
+                    {{ notification.created_at }}
+                </p>
+
+                {% if not notification.is_read %}
+
+                    <form method="POST"
+                          action="{{ url_for('mark_notification_read',
+                          notification_id=notification.id) }}">
+
+                        <button type="submit">
+                            Mark as Read
+                        </button>
+
+                    </form>
+
+                {% else %}
+
+                    <p>Read</p>
+
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No notifications available.</p>
+
+    {% endif %}
+
+    <a class="back" href="/">Back to Home</a>
+
+</div>
+
+</body>
+</html>

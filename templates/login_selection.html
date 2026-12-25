@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bug Tracking System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #dbeafe, #eef2ff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            width: 90%;
+            max-width: 650px;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #0002;
+            text-align: center;
+        }
+
+        h1 {
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        .options {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .option {
+            flex: 1;
+            padding: 30px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px #0002;
+        }
+
+        .admin {
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+
+        .user {
+            background: #ecfdf5;
+            color: #047857;
+        }
+
+        .option h2 {
+            margin-top: 10px;
+        }
+
+        .option p {
+            font-size: 14px;
+            color: #475569;
+        }
+
+        .icon {
+            font-size: 45px;
+        }
+
+        .register {
+            margin-top: 25px;
+            color: #475569;
+        }
+
+        .register a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media(max-width: 500px) {
+            .options {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Bug Tracking System</h1>
+
+    <p class="subtitle">
+        Select your login type to continue
+    </p>
+
+    <div class="options">
+
+        <a href="/admin-login" class="option admin">
+
+            <div class="icon">🛡️</div>
+
+            <h2>Admin Login</h2>
+
+            <p>Login as Administrator</p>
+
+        </a>
+
+
+        <a href="/login" class="option user">
+
+            <div class="icon">👤</div>
+
+            <h2>User Login</h2>
+
+            <p>Login as Tester or Developer</p>
+
+        </a>
+
+    </div>
+
+    <div class="register">
+
+        New User?
+        <a href="/register">Register Here</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
